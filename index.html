@@ -4,117 +4,309 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Monthsary, babi!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+    font-family: 'Poppins', sans-serif;
+    background: #1a1025;
+    color: white;
+    overflow-x: hidden;
+  }
+
+  .bg-anim {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #2b1339, #4a1942, #6b1e4f, #a3265f);
+    background-size: 300% 300%;
+    animation: gradientMove 12s ease infinite;
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .heart-particle {
+    position: fixed;
+    top: 100%;
+    font-size: 1.2em;
+    opacity: 0.6;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    z-index: 0;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(20deg); opacity: 0; }
+  }
+
+  section {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px;
-    color: white;
-    overflow-x: hidden;
+    padding: 40px 24px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-size: 0.8em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.2s;
   }
   h1 {
-    font-size: 2em;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
-    animation: pop 1s ease;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.4em;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.5s;
   }
-  @keyframes pop {
-    0% { transform: scale(0); opacity:0; }
-    100% { transform: scale(1); opacity:1; }
+  .sub {
+    font-size: 1em;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 0.8s;
   }
-  .hearts {
-    font-size: 2.5em;
-    margin: 10px 0;
-    animation: float 2s ease-in-out infinite;
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes float {
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    font-size: 0.75em;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
     0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(8px); }
   }
-  .letter-box {
-    background: rgba(255,255,255,0.15);
-    backdrop-filter: blur(6px);
-    border-radius: 20px;
-    padding: 25px;
-    max-width: 400px;
-    margin-top: 20px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+  .section-label {
+    font-size: 0.75em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+  }
+
+  .letter-card {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 32px 26px;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
   }
   #letterText {
-    font-size: 1.05em;
-    line-height: 1.7em;
+    font-family: 'Playfair Display', serif;
+    font-size: 1em;
+    line-height: 1.85em;
     white-space: pre-wrap;
     text-align: left;
+    min-height: 40px;
   }
-  button {
-    margin-top: 20px;
+  .btn {
+    margin-top: 22px;
     background: white;
-    color: #ff1493;
+    color: #6b1e4f;
     border: none;
-    padding: 12px 25px;
+    padding: 13px 28px;
     border-radius: 30px;
-    font-size: 1em;
-    font-weight: bold;
+    font-size: 0.9em;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    transition: transform 0.15s ease;
   }
-  button:active { transform: scale(0.95); }
-  .music-btn { margin-top: 15px; }
-  .photos {
+  .btn:active { transform: scale(0.95); }
+  .btn.hidden { display: none; }
+
+  .gallery-wrap {
+    width: 100%;
+    max-width: 480px;
+  }
+  .carousel {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 25px;
-    max-width: 500px;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 20px 24px 30px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
-  .photos img {
-    width: 140px;
-    height: 140px;
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel img {
+    scroll-snap-align: center;
+    flex: 0 0 72%;
+    max-width: 280px;
+    height: 340px;
     object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .carousel img:active { transform: scale(0.97); }
+  .dots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,5,15,0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
     border-radius: 12px;
-    border: 3px solid white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    color: white;
+    font-size: 1.8em;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .music-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: white;
+    color: #6b1e4f;
+    border: none;
+    font-size: 1.3em;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    cursor: pointer;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .music-fab.playing {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 8px 24px rgba(0,0,0,0.35), 0 0 0 12px rgba(255,255,255,0); }
+  }
+
+  .signoff {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.4em;
+    opacity: 0;
+    animation: fadeIn 1.2s ease forwards;
   }
 </style>
 </head>
 <body>
 
-  <div class="hearts">💗💌💗</div>
-  <h1>Happy Monthsary, BABI!!</h1>
-  <p>7 months of us</p>
-  
-  <div class="letter-box">
+<div class="bg-anim"></div>
+<div id="particles"></div>
+
+<section id="hero">
+  <p class="eyebrow">para kay babi</p>
+  <h1>Happy Monthsary,<br>Babi! </h1>
+  <p class="sub">7th months of us, and counting</p>
+  <div class="scroll-hint">
+    <span>i-scroll pababa</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<section id="letter">
+  <p class="section-label">Love letter</p>
+  <div class="letter-card">
     <div id="letterText"></div>
-    <button onclick="revealLetter()">Buksan ang liham 💌</button>
+    <button class="btn" id="letterBtn" onclick="revealLetter()">Open a letter</button>
   </div>
+</section>
 
-  <button class="music-btn" onclick="document.getElementById('bgMusic').play()">🎵 I-play ang kanta</button>
-  <audio id="bgMusic" loop>
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-
-  <div class="photos">
-    <img src="photo1.jpg" alt="memory">
-    <img src="photo2.jpg" alt="memory">
-    <img src="photo3.jpg" alt="memory">
-    <img src="photo4.jpg" alt="memory">
-    <img src="photo5.jpg" alt="memory">
-    <img src="photo7.jpg" alt="memory">
-    <img src="photo8.jpg" alt="memory">
-    <img src="photo9.jpg" alt="memory">
-    <img src="photo10.jpg" alt="memory">
-    <img src="photo11.jpg" alt="memory">
-    <img src="photo12.jpg" alt="memory">
-    <img src="photo13.jpg" alt="memory">
-    <img src="photo14.jpg" alt="memory">
+<section id="gallery">
+  <p class="section-label">Our Memories Together</p>
+  <div class="gallery-wrap">
+    <div class="carousel" id="carousel">
+      <img src="photo1.jpg" alt="memory 1">
+      <img src="photo2.jpg" alt="memory 2">
+      <img src="photo3.jpg" alt="memory 3">
+      <img src="photo4.jpg" alt="memory 4">
+      <img src="photo5.jpg" alt="memory 5">
+      <img src="photo7.jpg" alt="memory 7">
+      <img src="photo8.jpg" alt="memory 8">
+      <img src="photo9.jpg" alt="memory 9">
+      <img src="photo10.jpg" alt="memory 10">
+      <img src="photo11.jpg" alt="memory 11">
+      <img src="photo12.jpg" alt="memory 12">
+      <img src="photo13.jpg" alt="memory 13">
+      <img src="photo14.jpg" alt="memory 14">
+    </div>
+    <div class="dots"><span></span><span></span><span></span></div>
   </div>
+</section>
+
+<section id="end">
+  <p class="signoff">Mahal na mahal kita, Babi. 💗</p>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt="memory enlarged">
+</div>
+
+<button class="music-fab" id="musicBtn" onclick="toggleMusic()">🎵</button>
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 const fullLetter = `Para sa taong pinakamamahal ko, Babi.
@@ -130,25 +322,63 @@ yung way mo makipag-usap sa akin, yung mga maliliit mong ginagawa
 lahat ng iyon may place sa puso ko. sa mga memories na baka ordinaryong
 araw lang para sa iba pero sobrang espesyal para sa akin.
 at kung may isang bagay akong gustong ipaalala sayo ngayong monthsary natin, ito yun 
-MAHAL NA MAHAL KITA, BABI! and hindi lang sa mga araw na masaya tayo, kundo pati
+MAHAL NA MAHAL KITA, BABI! and hindi lang sa mga araw na masaya tayo, kundi pati
 sa mga araw na mahirap like sitwasyon, hindi lang kapag madali ang lahat, kundi 
-kundi pati kapag kailangan nating intindihin at piliin ang isat isa. Thank you, babi!
-thank you, baby sa iyong buhay! 
+pati kapag kailangan nating intindihin at piliin ang isat isa. Thank you, babi!
+thank you sa iyong buhay!
 
 Mahal na mahal kita. 💗`;
 
 function revealLetter() {
   const el = document.getElementById('letterText');
+  const btn = document.getElementById('letterBtn');
+  btn.classList.add('hidden');
   el.innerHTML = "";
   let i = 0;
   function type() {
     if (i < fullLetter.length) {
       el.innerHTML += fullLetter.charAt(i);
       i++;
-      setTimeout(type, 35);
+      setTimeout(type, 30);
     }
   }
   type();
+}
+
+function toggleMusic() {
+  const music = document.getElementById('bgMusic');
+  const btn = document.getElementById('musicBtn');
+  if (music.paused) {
+    music.play();
+    btn.classList.add('playing');
+    btn.textContent = '⏸';
+  } else {
+    music.pause();
+    btn.classList.remove('playing');
+    btn.textContent = '🎵';
+  }
+}
+
+document.querySelectorAll('.carousel img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightboxImg').src = img.src;
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+const particleContainer = document.getElementById('particles');
+const hearts = ['💗','💕','💓'];
+for (let i = 0; i < 12; i++) {
+  const el = document.createElement('div');
+  el.className = 'heart-particle';
+  el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDuration = (8 + Math.random() * 8) + 's';
+  el.style.animationDelay = (Math.random() * 10) + 's';
+  particleContainer.appendChild(el);
 }
 </script>
 
