@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary, babi!</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: white;
+    overflow-x: hidden;
+  }
+  h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    animation: pop 1s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(0); opacity:0; }
+    100% { transform: scale(1); opacity:1; }
+  }
+  .hearts {
+    font-size: 2.5em;
+    margin: 10px 0;
+    animation: float 2s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .letter-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(6px);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 400px;
+    margin-top: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  #letterText {
+    font-size: 1.05em;
+    line-height: 1.7em;
+    white-space: pre-wrap;
+    text-align: left;
+  }
+  button {
+    margin-top: 20px;
+    background: white;
+    color: #ff1493;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+  button:active { transform: scale(0.95); }
+  .music-btn { margin-top: 15px; }
+  .photos {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 25px;
+    max-width: 500px;
+  }
+  .photos img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid white;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hearts">💗💌💗</div>
+  <h1>Happy Monthsary, BABI!!</h1>
+  <p>7 months of us</p>
+  
+  <div class="letter-box">
+    <div id="letterText"></div>
+    <button onclick="revealLetter()">Buksan ang liham 💌</button>
+  </div>
+
+  <button class="music-btn" onclick="document.getElementById('bgMusic').play()">🎵 I-play ang kanta</button>
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="photos">
+    <img src="photo1.jpg" alt="memory">
+    <img src="photo2.jpg" alt="memory">
+    <img src="photo3.jpg" alt="memory">
+    <img src="photo4.jpg" alt="memory">
+    <img src="photo5.jpg" alt="memory">
+    <img src="photo7.jpg" alt="memory">
+    <img src="photo8.jpg" alt="memory">
+    <img src="photo9.jpg" alt="memory">
+    <img src="photo10.jpg" alt="memory">
+    <img src="photo11.jpg" alt="memory">
+    <img src="photo12.jpg" alt="memory">
+    <img src="photo13.jpg" alt="memory">
+    <img src="photo14.jpg" alt="memory">
+  </div>
+
+<script>
+const fullLetter = `Para sa taong pinakamamahal ko, Babi.
+
+hi babi, its been a years with u but 7th months na simula nung sinagot mo ako
+and simula una gusto ko pa din magpasalamat dahil tinanggap mo ako sa kabila ng lahat.
+hndi ko alam kung paano ko eksaktong ilalagay sa mga salita lahat 
+ng nararamdaman ko para sayo, pero gusto kong subukan.
+
+Thank you kasi naging parte ka ng buhay ko. Thank you sa mga tawanan natin, sa mga simpleng moments, 
+minsan hindi ko man nasasabi palagi, pero sobrang naa-appreciate kita. Yung presence mo,
+yung way mo makipag-usap sa akin, yung mga maliliit mong ginagawa 
+lahat ng iyon may place sa puso ko. sa mga memories na baka ordinaryong
+araw lang para sa iba pero sobrang espesyal para sa akin.
+at kung may isang bagay akong gustong ipaalala sayo ngayong monthsary natin, ito yun 
+MAHAL NA MAHAL KITA, BABI! and hindi lang sa mga araw na masaya tayo, kundo pati
+sa mga araw na mahirap like sitwasyon, hindi lang kapag madali ang lahat, kundi 
+kundi pati kapag kailangan nating intindihin at piliin ang isat isa. Thank you, babi!
+thank you, baby sa iyong buhay! 
+
+Mahal na mahal kita. 💗`;
+
+function revealLetter() {
+  const el = document.getElementById('letterText');
+  el.innerHTML = "";
+  let i = 0;
+  function type() {
+    if (i < fullLetter.length) {
+      el.innerHTML += fullLetter.charAt(i);
+      i++;
+      setTimeout(type, 35);
+    }
+  }
+  type();
+}
+</script>
+
+</body>
+</html>
